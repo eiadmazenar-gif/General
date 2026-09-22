@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repository Knowledge Graph</title>
+<style>
+:root{--bg:#f7f7f5;--panel:#ffffff;--ink:#1d1d1b;--muted:#6b6b66;--line:#d9d9d4;--edge:rgba(40,40,35,.18);--hi:#1d1d1b;
+--c0:#4e79a7;--c1:#e15759;--c2:#59a14f;--c3:#f28e2b;--c4:#b07aa1;--c5:#76b7b2;--c6:#9c755f;--c7:#8a8a85}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--panel:#1f1f1d;--ink:#ecece8;--muted:#9a9a94;--line:#34342f;--edge:rgba(236,236,232,.16);--hi:#ecece8;
+--c0:#7aa6d6;--c1:#f08587;--c2:#84c77a;--c3:#f6ae63;--c4:#cfa2c4;--c5:#9dd3ce;--c6:#c39e86;--c7:#aaaaa4}}
+:root[data-theme="dark"]{--bg:#161615;--panel:#1f1f1d;--ink:#ecece8;--muted:#9a9a94;--line:#34342f;--edge:rgba(236,236,232,.16);--hi:#ecece8;
+--c0:#7aa6d6;--c1:#f08587;--c2:#84c77a;--c3:#f6ae63;--c4:#cfa2c4;--c5:#9dd3ce;--c6:#c39e86;--c7:#aaaaa4}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;display:flex;flex-direction:column}
+header{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+h1{font-size:16px;margin:0;font-weight:600}.stats{color:var(--muted);font-size:13px}
+input{flex:1;min-width:160px;max-width:320px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit}
+main{flex:1;display:flex;min-height:0}
+#chart{flex:1;min-width:0;position:relative}svg{width:100%;height:100%;display:block;cursor:grab}
+aside{width:320px;border-left:1px solid var(--line);background:var(--panel);overflow:auto;padding:14px 16px}
+.legend{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+.legend button{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:13px;padding:2px 0}
+.legend button.off{opacity:.35}.sw{width:10px;height:10px;border-radius:50%;flex:none}
+h2{font-size:14px;margin:0 0 4px}.meta{color:var(--muted);font-size:12px;margin-bottom:10px;word-break:break-word}
+ul{list-style:none;padding:0;margin:0}li{padding:3px 0;border-top:1px solid var(--line);font-size:13px;cursor:pointer}
+li .rel{color:var(--muted);font-size:12px}
+.lbl{font-size:10px;fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.hint{color:var(--muted);font-size:12px}
+@media (max-width:720px){main{flex-direction:column}aside{width:auto;border-left:0;border-top:1px solid var(--line);max-height:40vh}}
+</style>
+</head>
+<body>
+<header><h1>remove-ai-marks · knowledge graph</h1><span class="stats" id="stats"></span><input id="q" placeholder="Search nodes…" aria-label="Search nodes"></header>
+<main>
+<div id="chart"><svg id="svg"></svg></div>
+<aside><div class="legend" id="legend"></div><div id="detail"><p class="hint">Click a node to see its connections. Drag to move, scroll to zoom. Click a community to hide it.</p></div></aside>
+</main>
+<script>/*__D3__*/</script>
+<script>
+const G = /*__GRAPH__*/null;
+const comms = Object.keys(G.communities);
+const col = c => `var(--c${comms.indexOf(c)})`;
+const byId = new Map(G.nodes.map(n => [n.id, n]));
+document.getElementById('stats').textContent = `${G.nodes.length} nodes · ${G.links.length} edges · ${comms.length} communities`;
+const hidden = new Set();
+const legend = document.getElementById('legend');
+comms.forEach(c => {
+  const b = document.createElement('button');
+  b.innerHTML = `<span class="sw" style="background:${col(c)}"></span>${G.communities[c]} <span class="hint">(${G.nodes.filter(n=>n.community===c).length})</span>`;
+  b.onclick = () => { hidden.has(c) ? hidden.delete(c) : hidden.add(c); b.classList.toggle('off'); refresh(); };
+  legend.appendChild(b);
+});
+const svg = d3.select('#svg'), g = svg.append('g');
+const zoom = d3.zoom().scaleExtent([.2, 4]).on('zoom', e => g.attr('transform', e.transform));
+svg.call(zoom);
+svg.append('defs').append('marker').attr('id','arr').attr('viewBox','0 -4 8 8').attr('refX',8).attr('markerWidth',6).attr('markerHeight',6).attr('orient','auto')
+  .append('path').attr('d','M0,-4L8,0L0,4').attr('fill','var(--edge)');
+const links = G.links.map(l => ({...l}));
+const nodes = G.nodes.map(n => ({...n}));
+const r = n => 4 + Math.sqrt(n.degree) * 2.2;
+const link = g.append('g').selectAll('line').data(links).join('line').attr('stroke','var(--edge)').attr('stroke-width',1).attr('marker-end','url(#arr)');
+const node = g.append('g').selectAll('circle').data(nodes).join('circle').attr('r', r).attr('fill', d => col(d.community))
+  .attr('stroke','var(--bg)').attr('stroke-width',1.5).style('cursor','pointer')
+  .on('click', (e, d) => select(d.id))
+  .call(d3.drag().on('start',(e,d)=>{if(!e.active)sim.alphaTarget(.3).restart();d.fx=d.x;d.fy=d.y})
+    .on('drag',(e,d)=>{d.fx=e.x;d.fy=e.y}).on('end',(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null}));
+node.append('title').text(d => d.label);
+const label = g.append('g').selectAll('text').data(nodes).join('text').attr('class','lbl').attr('dy', d => -r(d) - 3).attr('text-anchor','middle')
+  .text(d => d.label.length > 34 ? d.label.slice(0, 32) + '…' : d.label);
+const box = () => document.getElementById('chart').getBoundingClientRect();
+const sim = d3.forceSimulation(nodes)
+  .force('link', d3.forceLink(links).id(d => d.id).distance(l => l.source.community === l.target.community ? 45 : 110).strength(.5))
+  .force('charge', d3.forceManyBody().strength(-220))
+  .force('collide', d3.forceCollide().radius(d => r(d) + 6))
+  .force('x', d3.forceX(() => box().width / 2).strength(.04)).force('y', d3.forceY(() => box().height / 2).strength(.06))
+  .on('tick', () => {
+    link.attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>{const dx=d.target.x-d.source.x,dy=d.target.y-d.source.y,L=Math.hypot(dx,dy)||1;return d.target.x-dx/L*(r(d.target)+2)})
+      .attr('y2',d=>{const dx=d.target.x-d.source.x,dy=d.target.y-d.source.y,L=Math.hypot(dx,dy)||1;return d.target.y-dy/L*(r(d.target)+2)});
+    node.attr('cx', d => d.x).attr('cy', d => d.y); label.attr('x', d => d.x).attr('y', d => d.y);
+  })
+  .on('end', fit);
+function fit() {
+  const b = g.node().getBBox(), w = box().width, h = box().height;
+  if (!b.width) return;
+  const k = Math.min(2, .92 * Math.min(w / b.width, h / b.height));
+  svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity.translate(w / 2 - k * (b.x + b.width / 2), h / 2 - k * (b.y + b.height / 2)).scale(k));
+}
+let sel = null, query = '';
+function refresh() {
+  const nb = new Set(sel ? [sel] : []);
+  if (sel) links.forEach(l => { if (l.source.id === sel) nb.add(l.target.id); if (l.target.id === sel) nb.add(l.source.id); });
+  const vis = d => !hidden.has(d.community);
+  const match = d => !query || d.label.toLowerCase().includes(query);
+  const lit = d => vis(d) && match(d) && (!sel || nb.has(d.id));
+  node.style('display', d => vis(d) ? null : 'none').attr('opacity', d => lit(d) ? 1 : .12).attr('stroke', d => d.id === sel ? 'var(--hi)' : 'var(--bg)');
+  label.style('display', d => vis(d) ? null : 'none').attr('opacity', d => lit(d) && (sel || query || d.degree >= 6) ? 1 : 0);
+  link.style('display', l => vis(l.source) && vis(l.target) ? null : 'none')
+    .attr('stroke', l => sel && (l.source.id === sel || l.target.id === sel) ? 'var(--hi)' : 'var(--edge)')
+    .attr('opacity', l => !sel || l.source.id === sel || l.target.id === sel ? (query ? .3 : 1) : .08);
+}
+function esc(s) { return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function select(id) {
+  sel = sel === id ? null : id; refresh();
+  const el = document.getElementById('detail');
+  if (!sel) { el.innerHTML = '<p class="hint">Click a node to see its connections.</p>'; return; }
+  const n = byId.get(sel);
+  const rows = G.links.filter(l => l.source === sel || l.target === sel).map(l => {
+    const out = l.source === sel, o = byId.get(out ? l.target : l.source);
+    return `<li data-id="${o.id}"><span class="rel">${out ? '→' : '←'} ${esc(l.relation.replace(/_/g,' '))}</span><br>${esc(o.label)}</li>`;
+  }).join('');
+  el.innerHTML = `<h2>${esc(n.label)}</h2><div class="meta">${esc(n.type)} · ${esc(n.community_label)} · degree ${n.degree}<br>${esc(n.source_file)}</div><ul>${rows}</ul>`;
+  el.querySelectorAll('li').forEach(li => li.onclick = () => select(li.dataset.id));
+}
+document.getElementById('q').addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); refresh(); });
+refresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,1757 @@
+{
+  "directed": true,
+  "communities": {
+    "docs": "Skill & documents",
+    "api": "HTTP service API",
+    "text": "Text marks (Layer A / B)",
+    "files": "File & container metadata",
+    "media": "Pixel / audio / video",
+    "verify": "Detection & harnesses",
+    "vendor": "Vendors & policy",
+    "scope": "Ethics & out of scope"
+  },
+  "nodes": [
+    {
+      "id": "skill",
+      "label": "SKILL.md (remove-ai-marks)",
+      "type": "document",
+      "community": "docs",
+      "community_label": "Skill & documents",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 9
+    },
+    {
+      "id": "notice",
+      "label": "NOTICE.md",
+      "type": "document",
+      "community": "docs",
+      "community_label": "Skill & documents",
+      "source_file": "skills/remove-ai-marks/NOTICE.md",
+      "degree": 2
+    },
+    {
+      "id": "ref_classes",
+      "label": "mark-classes.md",
+      "type": "document",
+      "community": "docs",
+      "community_label": "Skill & documents",
+      "source_file": "skills/remove-ai-marks/references/mark-classes.md",
+      "degree": 8
+    },
+    {
+      "id": "ref_vendor",
+      "label": "vendor-notes.md",
+      "type": "document",
+      "community": "docs",
+      "community_label": "Skill & documents",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md",
+      "degree": 4
+    },
+    {
+      "id": "ref_matrix",
+      "label": "removal-matrix.md",
+      "type": "document",
+      "community": "docs",
+      "community_label": "Skill & documents",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md",
+      "degree": 2
+    },
+    {
+      "id": "ref_ethics",
+      "label": "ethics.md",
+      "type": "document",
+      "community": "docs",
+      "community_label": "Skill & documents",
+      "source_file": "skills/remove-ai-marks/references/ethics.md",
+      "degree": 3
+    },
+    {
+      "id": "ref_claude",
+      "label": "how-claude-marks.md",
+      "type": "document",
+      "community": "docs",
+      "community_label": "Skill & documents",
+      "source_file": "skills/remove-ai-marks/references/how-claude-marks.md",
+      "degree": 4
+    },
+    {
+      "id": "ref_md",
+      "label": "markdiffusion.md",
+      "type": "document",
+      "community": "docs",
+      "community_label": "Skill & documents",
+      "source_file": "skills/remove-ai-marks/references/markdiffusion.md",
+      "degree": 3
+    },
+    {
+      "id": "upstream",
+      "label": "guillaumemeyer/watermarks-remover (MIT)",
+      "type": "repository",
+      "community": "docs",
+      "community_label": "Skill & documents",
+      "source_file": "skills/remove-ai-marks/NOTICE.md",
+      "degree": 2
+    },
+    {
+      "id": "thin_client",
+      "label": "Thin-client design",
+      "type": "concept",
+      "community": "docs",
+      "community_label": "Skill & documents",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 2
+    },
+    {
+      "id": "workflow",
+      "label": "Workflow: classify \u2192 inspect \u2192 clean \u2192 Layer B \u2192 report",
+      "type": "process",
+      "community": "docs",
+      "community_label": "Skill & documents",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 6
+    },
+    {
+      "id": "report",
+      "label": "Honest report",
+      "type": "process",
+      "community": "docs",
+      "community_label": "Skill & documents",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 3
+    },
+    {
+      "id": "service",
+      "label": "Cleaning HTTP service",
+      "type": "service",
+      "community": "api",
+      "community_label": "HTTP service API",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 12
+    },
+    {
+      "id": "env_url",
+      "label": "WATERMARKS_SERVICE_URL",
+      "type": "config",
+      "community": "api",
+      "community_label": "HTTP service API",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 1
+    },
+    {
+      "id": "env_key",
+      "label": "WATERMARKS_SERVER_API_KEY",
+      "type": "config",
+      "community": "api",
+      "community_label": "HTTP service API",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 1
+    },
+    {
+      "id": "ep_health",
+      "label": "GET /health",
+      "type": "endpoint",
+      "community": "api",
+      "community_label": "HTTP service API",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 2
+    },
+    {
+      "id": "ep_caps",
+      "label": "GET /capabilities",
+      "type": "endpoint",
+      "community": "api",
+      "community_label": "HTTP service API",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 12
+    },
+    {
+      "id": "ep_openapi",
+      "label": "GET /openapi.json",
+      "type": "endpoint",
+      "community": "api",
+      "community_label": "HTTP service API",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 1
+    },
+    {
+      "id": "ep_inspect",
+      "label": "POST /inspect",
+      "type": "endpoint",
+      "community": "api",
+      "community_label": "HTTP service API",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 2
+    },
+    {
+      "id": "ep_detect",
+      "label": "POST /detect",
+      "type": "endpoint",
+      "community": "api",
+      "community_label": "HTTP service API",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 5
+    },
+    {
+      "id": "ep_clean",
+      "label": "POST /clean",
+      "type": "endpoint",
+      "community": "api",
+      "community_label": "HTTP service API",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 14
+    },
+    {
+      "id": "deploy",
+      "label": "docker compose / make serve / GHCR",
+      "type": "deployment",
+      "community": "api",
+      "community_label": "HTTP service API",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 1
+    },
+    {
+      "id": "audit_dir",
+      "label": "audit_dir.py (exit 0/1/2/3)",
+      "type": "script",
+      "community": "api",
+      "community_label": "HTTP service API",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 1
+    },
+    {
+      "id": "opt_strategy",
+      "label": "option: strategy",
+      "type": "option",
+      "community": "api",
+      "community_label": "HTTP service API",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 3
+    },
+    {
+      "id": "opt_deep",
+      "label": "option: deep_images",
+      "type": "option",
+      "community": "api",
+      "community_label": "HTTP service API",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 3
+    },
+    {
+      "id": "opt_attach",
+      "label": "option: clean_attachments",
+      "type": "option",
+      "community": "api",
+      "community_label": "HTTP service API",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 3
+    },
+    {
+      "id": "opt_pixel",
+      "label": "option: remove_pixel",
+      "type": "option",
+      "community": "api",
+      "community_label": "HTTP service API",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 3
+    },
+    {
+      "id": "opt_audio",
+      "label": "option: remove_audio_watermark",
+      "type": "option",
+      "community": "api",
+      "community_label": "HTTP service API",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 3
+    },
+    {
+      "id": "opt_detect",
+      "label": "option: detect_before / detect_after",
+      "type": "option",
+      "community": "api",
+      "community_label": "HTTP service API",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 2
+    },
+    {
+      "id": "opt_text",
+      "label": "options: nfkc / aggressive_homoglyphs",
+      "type": "option",
+      "community": "api",
+      "community_label": "HTTP service API",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 2
+    },
+    {
+      "id": "strategy_cfg",
+      "label": "config/clean_strategy.json",
+      "type": "config",
+      "community": "api",
+      "community_label": "HTTP service API",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 1
+    },
+    {
+      "id": "unicode",
+      "label": "Edit-based marks (invisible Unicode)",
+      "type": "mark_class",
+      "community": "text",
+      "community_label": "Text marks (Layer A / B)",
+      "source_file": "skills/remove-ai-marks/references/mark-classes.md",
+      "degree": 2
+    },
+    {
+      "id": "statistical",
+      "label": "Statistical token-sampling marks",
+      "type": "mark_class",
+      "community": "text",
+      "community_label": "Text marks (Layer A / B)",
+      "source_file": "skills/remove-ai-marks/references/mark-classes.md",
+      "degree": 7
+    },
+    {
+      "id": "layer_a",
+      "label": "Layer A (Unicode hygiene)",
+      "type": "layer",
+      "community": "text",
+      "community_label": "Text marks (Layer A / B)",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 7
+    },
+    {
+      "id": "layer_b",
+      "label": "Layer B (statistical rewrite)",
+      "type": "layer",
+      "community": "text",
+      "community_label": "Text marks (Layer A / B)",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 16
+    },
+    {
+      "id": "loadbearing",
+      "label": "Load-bearing invisibles preserved",
+      "type": "concept",
+      "community": "text",
+      "community_label": "Text marks (Layer A / B)",
+      "source_file": "skills/remove-ai-marks/references/mark-classes.md",
+      "degree": 1
+    },
+    {
+      "id": "clean_text",
+      "label": "clean_text.py / inspect_text.py",
+      "type": "script",
+      "community": "text",
+      "community_label": "Text marks (Layer A / B)",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md",
+      "degree": 1
+    },
+    {
+      "id": "rewrite_text",
+      "label": "rewrite_text.py",
+      "type": "script",
+      "community": "text",
+      "community_label": "Text marks (Layer A / B)",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md",
+      "degree": 2
+    },
+    {
+      "id": "t_paraphrase",
+      "label": "tactic: paraphrase",
+      "type": "tactic",
+      "community": "text",
+      "community_label": "Text marks (Layer A / B)",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md",
+      "degree": 1
+    },
+    {
+      "id": "t_humanize",
+      "label": "tactic: humanize",
+      "type": "tactic",
+      "community": "text",
+      "community_label": "Text marks (Layer A / B)",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md",
+      "degree": 1
+    },
+    {
+      "id": "t_back",
+      "label": "tactic: back-translate",
+      "type": "tactic",
+      "community": "text",
+      "community_label": "Text marks (Layer A / B)",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md",
+      "degree": 1
+    },
+    {
+      "id": "t_struct",
+      "label": "tactic: structural",
+      "type": "tactic",
+      "community": "text",
+      "community_label": "Text marks (Layer A / B)",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md",
+      "degree": 1
+    },
+    {
+      "id": "t_code",
+      "label": "tactic: code",
+      "type": "tactic",
+      "community": "text",
+      "community_label": "Text marks (Layer A / B)",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md",
+      "degree": 1
+    },
+    {
+      "id": "t_mlm",
+      "label": "tactic: mlm (roberta-large)",
+      "type": "tactic",
+      "community": "text",
+      "community_label": "Text marks (Layer A / B)",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 1
+    },
+    {
+      "id": "nonorigin",
+      "label": "Rewrite with non-origin model",
+      "type": "rule",
+      "community": "text",
+      "community_label": "Text marks (Layer A / B)",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md",
+      "degree": 5
+    },
+    {
+      "id": "stylometry",
+      "label": "Stylometry scorer (score_stylometry.py)",
+      "type": "detector",
+      "community": "text",
+      "community_label": "Text marks (Layer A / B)",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md",
+      "degree": 2
+    },
+    {
+      "id": "token_by_token",
+      "label": "Production marks are token-by-token",
+      "type": "concept",
+      "community": "text",
+      "community_label": "Text marks (Layer A / B)",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md",
+      "degree": 1
+    },
+    {
+      "id": "c2pa_hard",
+      "label": "Hard-bound C2PA / Content Credentials",
+      "type": "mark_class",
+      "community": "files",
+      "community_label": "File & container metadata",
+      "source_file": "skills/remove-ai-marks/references/mark-classes.md",
+      "degree": 9
+    },
+    {
+      "id": "ai_meta",
+      "label": "AI metadata (EXIF / XMP / props)",
+      "type": "mark_class",
+      "community": "files",
+      "community_label": "File & container metadata",
+      "source_file": "skills/remove-ai-marks/references/mark-classes.md",
+      "degree": 2
+    },
+    {
+      "id": "clean_file",
+      "label": "clean_file.py",
+      "type": "script",
+      "community": "files",
+      "community_label": "File & container metadata",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md",
+      "degree": 10
+    },
+    {
+      "id": "clean_image",
+      "label": "clean_image.py",
+      "type": "script",
+      "community": "files",
+      "community_label": "File & container metadata",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md",
+      "degree": 7
+    },
+    {
+      "id": "av_meta",
+      "label": "av_meta.py (clean_av)",
+      "type": "script",
+      "community": "files",
+      "community_label": "File & container metadata",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md",
+      "degree": 3
+    },
+    {
+      "id": "f_images",
+      "label": "Images: PNG/JPEG/WebP/AVIF/HEIC/GIF/TIFF/BMP",
+      "type": "format",
+      "community": "files",
+      "community_label": "File & container metadata",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md",
+      "degree": 1
+    },
+    {
+      "id": "f_pdf",
+      "label": "PDF",
+      "type": "format",
+      "community": "files",
+      "community_label": "File & container metadata",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md",
+      "degree": 6
+    },
+    {
+      "id": "f_office",
+      "label": "DOCX / XLSX / PPTX / ODT / EPUB",
+      "type": "format",
+      "community": "files",
+      "community_label": "File & container metadata",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md",
+      "degree": 1
+    },
+    {
+      "id": "f_web",
+      "label": "HTML / Markdown / SVG",
+      "type": "format",
+      "community": "files",
+      "community_label": "File & container metadata",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md",
+      "degree": 1
+    },
+    {
+      "id": "f_tex",
+      "label": "TeX / LTX (source-level)",
+      "type": "format",
+      "community": "files",
+      "community_label": "File & container metadata",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 2
+    },
+    {
+      "id": "f_av",
+      "label": "WAV / MP3 / MP4 / MOV",
+      "type": "format",
+      "community": "files",
+      "community_label": "File & container metadata",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md",
+      "degree": 2
+    },
+    {
+      "id": "exiftool",
+      "label": "exiftool",
+      "type": "tool",
+      "community": "files",
+      "community_label": "File & container metadata",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 4
+    },
+    {
+      "id": "qpdf",
+      "label": "qpdf",
+      "type": "tool",
+      "community": "files",
+      "community_label": "File & container metadata",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 3
+    },
+    {
+      "id": "ghostscript",
+      "label": "ghostscript",
+      "type": "tool",
+      "community": "files",
+      "community_label": "File & container metadata",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 2
+    },
+    {
+      "id": "c2patool",
+      "label": "c2patool",
+      "type": "tool",
+      "community": "files",
+      "community_label": "File & container metadata",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 2
+    },
+    {
+      "id": "naming_field",
+      "label": "Naming-field rule for metadata values",
+      "type": "rule",
+      "community": "files",
+      "community_label": "File & container metadata",
+      "source_file": "skills/remove-ai-marks/references/mark-classes.md",
+      "degree": 1
+    },
+    {
+      "id": "pixel",
+      "label": "Pixel-domain image watermarks",
+      "type": "mark_class",
+      "community": "media",
+      "community_label": "Pixel / audio / video",
+      "source_file": "skills/remove-ai-marks/references/mark-classes.md",
+      "degree": 5
+    },
+    {
+      "id": "trustmark",
+      "label": "TrustMark video watermark",
+      "type": "mark_class",
+      "community": "media",
+      "community_label": "Pixel / audio / video",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md",
+      "degree": 3
+    },
+    {
+      "id": "audio_wm",
+      "label": "Audio watermarks (silentcipher/AudioSeal/WavMark)",
+      "type": "mark_class",
+      "community": "media",
+      "community_label": "Pixel / audio / video",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md",
+      "degree": 2
+    },
+    {
+      "id": "ctrlregen",
+      "label": "CtrlRegen (noai-watermark)",
+      "type": "backend",
+      "community": "media",
+      "community_label": "Pixel / audio / video",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md",
+      "degree": 5
+    },
+    {
+      "id": "diffpure",
+      "label": "DiffusionPurification",
+      "type": "backend",
+      "community": "media",
+      "community_label": "Pixel / audio / video",
+      "source_file": "skills/remove-ai-marks/references/markdiffusion.md",
+      "degree": 7
+    },
+    {
+      "id": "ffmpeg",
+      "label": "ffmpeg",
+      "type": "tool",
+      "community": "media",
+      "community_label": "Pixel / audio / video",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 3
+    },
+    {
+      "id": "treering",
+      "label": "Tree-Ring-class schemes",
+      "type": "scheme",
+      "community": "media",
+      "community_label": "Pixel / audio / video",
+      "source_file": "skills/remove-ai-marks/references/markdiffusion.md",
+      "degree": 2
+    },
+    {
+      "id": "markllm",
+      "label": "MarkLLM harness (detect_text_watermark.py)",
+      "type": "harness",
+      "community": "verify",
+      "community_label": "Detection & harnesses",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md",
+      "degree": 6
+    },
+    {
+      "id": "markdiffusion",
+      "label": "MarkDiffusion harness (THU-BPM)",
+      "type": "harness",
+      "community": "verify",
+      "community_label": "Detection & harnesses",
+      "source_file": "skills/remove-ai-marks/references/markdiffusion.md",
+      "degree": 4
+    },
+    {
+      "id": "revsynthid",
+      "label": "reverse-SynthID scorer",
+      "type": "detector",
+      "community": "verify",
+      "community_label": "Detection & harnesses",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md",
+      "degree": 3
+    },
+    {
+      "id": "claude_det",
+      "label": "claude-text detector (not yet public)",
+      "type": "detector",
+      "community": "verify",
+      "community_label": "Detection & harnesses",
+      "source_file": "skills/remove-ai-marks/SKILL.md",
+      "degree": 3
+    },
+    {
+      "id": "same_config",
+      "label": "Same-config-only caveat",
+      "type": "concept",
+      "community": "verify",
+      "community_label": "Detection & harnesses",
+      "source_file": "skills/remove-ai-marks/references/markdiffusion.md",
+      "degree": 2
+    },
+    {
+      "id": "kgw",
+      "label": "Kirchenbauer (KGW) green-list",
+      "type": "scheme",
+      "community": "verify",
+      "community_label": "Detection & harnesses",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md",
+      "degree": 3
+    },
+    {
+      "id": "anthropic",
+      "label": "Anthropic / Claude",
+      "type": "vendor",
+      "community": "vendor",
+      "community_label": "Vendors & policy",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md",
+      "degree": 6
+    },
+    {
+      "id": "google",
+      "label": "Google Gemini / SynthID",
+      "type": "vendor",
+      "community": "vendor",
+      "community_label": "Vendors & policy",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md",
+      "degree": 5
+    },
+    {
+      "id": "openai",
+      "label": "OpenAI / ChatGPT",
+      "type": "vendor",
+      "community": "vendor",
+      "community_label": "Vendors & policy",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md",
+      "degree": 3
+    },
+    {
+      "id": "openllm",
+      "label": "Open-weight LLMs",
+      "type": "vendor",
+      "community": "vendor",
+      "community_label": "Vendors & policy",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md",
+      "degree": 2
+    },
+    {
+      "id": "synthid_text",
+      "label": "SynthID-Text (Tournament sampling)",
+      "type": "scheme",
+      "community": "vendor",
+      "community_label": "Vendors & policy",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md",
+      "degree": 3
+    },
+    {
+      "id": "euai",
+      "label": "EU AI Act Art. 50(2)",
+      "type": "regulation",
+      "community": "vendor",
+      "community_label": "Vendors & policy",
+      "source_file": "skills/remove-ai-marks/references/how-claude-marks.md",
+      "degree": 2
+    },
+    {
+      "id": "twolayer",
+      "label": "Industry two-layer model (C2PA + SynthID)",
+      "type": "concept",
+      "community": "vendor",
+      "community_label": "Vendors & policy",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md",
+      "degree": 5
+    },
+    {
+      "id": "ethics",
+      "label": "Intended use: own content only",
+      "type": "policy",
+      "community": "scope",
+      "community_label": "Ethics & out of scope",
+      "source_file": "skills/remove-ai-marks/references/ethics.md",
+      "degree": 2
+    },
+    {
+      "id": "soft_binding",
+      "label": "C2PA soft binding",
+      "type": "out_of_scope",
+      "community": "scope",
+      "community_label": "Ethics & out of scope",
+      "source_file": "skills/remove-ai-marks/references/mark-classes.md",
+      "degree": 4
+    },
+    {
+      "id": "backdoor",
+      "label": "Data-driven / backdoor marks",
+      "type": "out_of_scope",
+      "community": "scope",
+      "community_label": "Ethics & out of scope",
+      "source_file": "skills/remove-ai-marks/references/mark-classes.md",
+      "degree": 2
+    },
+    {
+      "id": "synthid_media",
+      "label": "SynthID audio/video",
+      "type": "out_of_scope",
+      "community": "scope",
+      "community_label": "Ethics & out of scope",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md",
+      "degree": 2
+    },
+    {
+      "id": "residual",
+      "label": "Residual risk (no 'undetectable' claim)",
+      "type": "concept",
+      "community": "scope",
+      "community_label": "Ethics & out of scope",
+      "source_file": "skills/remove-ai-marks/references/ethics.md",
+      "degree": 6
+    }
+  ],
+  "links": [
+    {
+      "source": "skill",
+      "target": "ref_classes",
+      "relation": "references",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "skill",
+      "target": "ref_vendor",
+      "relation": "references",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "skill",
+      "target": "ref_matrix",
+      "relation": "references",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "skill",
+      "target": "ref_ethics",
+      "relation": "references",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "skill",
+      "target": "ref_claude",
+      "relation": "references",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "skill",
+      "target": "ref_md",
+      "relation": "references",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "notice",
+      "target": "upstream",
+      "relation": "vendored_from",
+      "source_file": "skills/remove-ai-marks/NOTICE.md"
+    },
+    {
+      "source": "skill",
+      "target": "notice",
+      "relation": "licensed_by",
+      "source_file": "skills/remove-ai-marks/NOTICE.md"
+    },
+    {
+      "source": "ref_claude",
+      "target": "ref_vendor",
+      "relation": "references",
+      "source_file": "skills/remove-ai-marks/references/how-claude-marks.md"
+    },
+    {
+      "source": "ref_claude",
+      "target": "ref_classes",
+      "relation": "references",
+      "source_file": "skills/remove-ai-marks/references/how-claude-marks.md"
+    },
+    {
+      "source": "ref_vendor",
+      "target": "ref_md",
+      "relation": "references",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md"
+    },
+    {
+      "source": "skill",
+      "target": "thin_client",
+      "relation": "follows",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "skill",
+      "target": "workflow",
+      "relation": "defines",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "workflow",
+      "target": "report",
+      "relation": "ends_with",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "report",
+      "target": "residual",
+      "relation": "states",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "report",
+      "target": "ethics",
+      "relation": "includes",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "ref_ethics",
+      "target": "ethics",
+      "relation": "defines",
+      "source_file": "skills/remove-ai-marks/references/ethics.md"
+    },
+    {
+      "source": "ref_ethics",
+      "target": "residual",
+      "relation": "defines",
+      "source_file": "skills/remove-ai-marks/references/ethics.md"
+    },
+    {
+      "source": "ref_classes",
+      "target": "unicode",
+      "relation": "defines",
+      "source_file": "skills/remove-ai-marks/references/mark-classes.md"
+    },
+    {
+      "source": "ref_classes",
+      "target": "statistical",
+      "relation": "defines",
+      "source_file": "skills/remove-ai-marks/references/mark-classes.md"
+    },
+    {
+      "source": "ref_classes",
+      "target": "c2pa_hard",
+      "relation": "defines",
+      "source_file": "skills/remove-ai-marks/references/mark-classes.md"
+    },
+    {
+      "source": "ref_classes",
+      "target": "pixel",
+      "relation": "defines",
+      "source_file": "skills/remove-ai-marks/references/mark-classes.md"
+    },
+    {
+      "source": "ref_classes",
+      "target": "backdoor",
+      "relation": "defines",
+      "source_file": "skills/remove-ai-marks/references/mark-classes.md"
+    },
+    {
+      "source": "ref_classes",
+      "target": "soft_binding",
+      "relation": "defines",
+      "source_file": "skills/remove-ai-marks/references/mark-classes.md"
+    },
+    {
+      "source": "ref_matrix",
+      "target": "layer_b",
+      "relation": "lists_tactics_for",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "ref_md",
+      "target": "markdiffusion",
+      "relation": "documents",
+      "source_file": "skills/remove-ai-marks/references/markdiffusion.md"
+    },
+    {
+      "source": "ref_claude",
+      "target": "anthropic",
+      "relation": "documents",
+      "source_file": "skills/remove-ai-marks/references/how-claude-marks.md"
+    },
+    {
+      "source": "ref_vendor",
+      "target": "twolayer",
+      "relation": "describes",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md"
+    },
+    {
+      "source": "thin_client",
+      "target": "service",
+      "relation": "delegates_to",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "service",
+      "target": "upstream",
+      "relation": "lives_in",
+      "source_file": "skills/remove-ai-marks/NOTICE.md"
+    },
+    {
+      "source": "env_url",
+      "target": "service",
+      "relation": "locates",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "env_key",
+      "target": "service",
+      "relation": "authenticates",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "deploy",
+      "target": "service",
+      "relation": "starts",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "service",
+      "target": "ep_health",
+      "relation": "exposes",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "service",
+      "target": "ep_caps",
+      "relation": "exposes",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "service",
+      "target": "ep_openapi",
+      "relation": "exposes",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "service",
+      "target": "ep_inspect",
+      "relation": "exposes",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "service",
+      "target": "ep_detect",
+      "relation": "exposes",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "service",
+      "target": "ep_clean",
+      "relation": "exposes",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "service",
+      "target": "audit_dir",
+      "relation": "ships",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "workflow",
+      "target": "ep_health",
+      "relation": "step_0_check",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "workflow",
+      "target": "ep_inspect",
+      "relation": "step_2",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "workflow",
+      "target": "ep_clean",
+      "relation": "step_3",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "workflow",
+      "target": "layer_b",
+      "relation": "step_4_always_offer",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "ep_caps",
+      "target": "ctrlregen",
+      "relation": "reports",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "ep_caps",
+      "target": "diffpure",
+      "relation": "reports",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "ep_caps",
+      "target": "markllm",
+      "relation": "reports",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "ep_caps",
+      "target": "revsynthid",
+      "relation": "reports",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "ep_caps",
+      "target": "claude_det",
+      "relation": "reports",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "ep_caps",
+      "target": "exiftool",
+      "relation": "reports",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "ep_caps",
+      "target": "qpdf",
+      "relation": "reports",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "ep_caps",
+      "target": "ghostscript",
+      "relation": "reports",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "ep_caps",
+      "target": "c2patool",
+      "relation": "reports",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "ep_caps",
+      "target": "ffmpeg",
+      "relation": "reports",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "ep_caps",
+      "target": "stylometry",
+      "relation": "reports",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "ep_clean",
+      "target": "opt_strategy",
+      "relation": "accepts",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "ep_clean",
+      "target": "opt_deep",
+      "relation": "accepts",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "ep_clean",
+      "target": "opt_attach",
+      "relation": "accepts",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "ep_clean",
+      "target": "opt_pixel",
+      "relation": "accepts",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "ep_clean",
+      "target": "opt_audio",
+      "relation": "accepts",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "ep_clean",
+      "target": "opt_detect",
+      "relation": "accepts",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "ep_clean",
+      "target": "opt_text",
+      "relation": "accepts",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "opt_strategy",
+      "target": "strategy_cfg",
+      "relation": "defaults_from",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "opt_strategy",
+      "target": "layer_b",
+      "relation": "configures",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "opt_deep",
+      "target": "ghostscript",
+      "relation": "requires",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "opt_deep",
+      "target": "f_pdf",
+      "relation": "applies_to",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "opt_attach",
+      "target": "qpdf",
+      "relation": "requires",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "opt_attach",
+      "target": "f_pdf",
+      "relation": "applies_to",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "opt_pixel",
+      "target": "ctrlregen",
+      "relation": "selects",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "opt_pixel",
+      "target": "diffpure",
+      "relation": "selects",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "opt_audio",
+      "target": "audio_wm",
+      "relation": "targets",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "opt_audio",
+      "target": "ffmpeg",
+      "relation": "requires",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "opt_detect",
+      "target": "ep_detect",
+      "relation": "inlines",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "opt_text",
+      "target": "layer_a",
+      "relation": "tunes",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "ep_detect",
+      "target": "markllm",
+      "relation": "uses",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "ep_detect",
+      "target": "revsynthid",
+      "relation": "uses",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "ep_detect",
+      "target": "claude_det",
+      "relation": "uses",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "ep_clean",
+      "target": "layer_a",
+      "relation": "runs",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "ep_clean",
+      "target": "clean_file",
+      "relation": "runs",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "ep_clean",
+      "target": "clean_image",
+      "relation": "runs",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "ep_clean",
+      "target": "av_meta",
+      "relation": "runs",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "ep_clean",
+      "target": "layer_b",
+      "relation": "runs_for_plain_text",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "layer_a",
+      "target": "unicode",
+      "relation": "removes",
+      "source_file": "skills/remove-ai-marks/references/mark-classes.md"
+    },
+    {
+      "source": "layer_b",
+      "target": "statistical",
+      "relation": "reduces",
+      "source_file": "skills/remove-ai-marks/references/mark-classes.md"
+    },
+    {
+      "source": "layer_a",
+      "target": "clean_text",
+      "relation": "implemented_by",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "layer_a",
+      "target": "loadbearing",
+      "relation": "preserves",
+      "source_file": "skills/remove-ai-marks/references/mark-classes.md"
+    },
+    {
+      "source": "layer_b",
+      "target": "rewrite_text",
+      "relation": "implemented_by",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "layer_b",
+      "target": "t_paraphrase",
+      "relation": "tactic",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "layer_b",
+      "target": "t_humanize",
+      "relation": "tactic",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "layer_b",
+      "target": "t_back",
+      "relation": "tactic",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "layer_b",
+      "target": "t_struct",
+      "relation": "tactic",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "layer_b",
+      "target": "t_code",
+      "relation": "tactic",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "layer_b",
+      "target": "t_mlm",
+      "relation": "tactic",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "layer_b",
+      "target": "nonorigin",
+      "relation": "follows",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md"
+    },
+    {
+      "source": "layer_b",
+      "target": "layer_a",
+      "relation": "followed_by",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "layer_b",
+      "target": "residual",
+      "relation": "leaves",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "token_by_token",
+      "target": "layer_b",
+      "relation": "keeps_effective",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "statistical",
+      "target": "kgw",
+      "relation": "instance",
+      "source_file": "skills/remove-ai-marks/references/mark-classes.md"
+    },
+    {
+      "source": "statistical",
+      "target": "synthid_text",
+      "relation": "instance",
+      "source_file": "skills/remove-ai-marks/references/mark-classes.md"
+    },
+    {
+      "source": "stylometry",
+      "target": "statistical",
+      "relation": "scores_cadence_of",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "rewrite_text",
+      "target": "markllm",
+      "relation": "verifies_with",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "clean_file",
+      "target": "c2pa_hard",
+      "relation": "strips",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "clean_file",
+      "target": "ai_meta",
+      "relation": "strips",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "clean_image",
+      "target": "c2pa_hard",
+      "relation": "strips",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "clean_image",
+      "target": "ai_meta",
+      "relation": "strips",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "av_meta",
+      "target": "c2pa_hard",
+      "relation": "strips",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "clean_image",
+      "target": "f_images",
+      "relation": "handles",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "clean_file",
+      "target": "f_pdf",
+      "relation": "handles",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "clean_file",
+      "target": "f_office",
+      "relation": "handles",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "clean_file",
+      "target": "f_web",
+      "relation": "handles",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "clean_file",
+      "target": "f_tex",
+      "relation": "handles",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "av_meta",
+      "target": "f_av",
+      "relation": "handles",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "clean_file",
+      "target": "exiftool",
+      "relation": "prefers",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "clean_image",
+      "target": "exiftool",
+      "relation": "optional",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "f_pdf",
+      "target": "qpdf",
+      "relation": "needs",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "f_pdf",
+      "target": "exiftool",
+      "relation": "needs",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "c2patool",
+      "target": "c2pa_hard",
+      "relation": "inspects",
+      "source_file": "skills/remove-ai-marks/references/how-claude-marks.md"
+    },
+    {
+      "source": "clean_file",
+      "target": "naming_field",
+      "relation": "applies",
+      "source_file": "skills/remove-ai-marks/references/mark-classes.md"
+    },
+    {
+      "source": "clean_file",
+      "target": "layer_a",
+      "relation": "also_runs",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "f_tex",
+      "target": "f_pdf",
+      "relation": "compiled_output_needs_separate_clean",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "c2pa_hard",
+      "target": "twolayer",
+      "relation": "layer_1_of",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md"
+    },
+    {
+      "source": "clean_image",
+      "target": "ctrlregen",
+      "relation": "remove_pixel",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "clean_image",
+      "target": "diffpure",
+      "relation": "remove_pixel",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "ctrlregen",
+      "target": "pixel",
+      "relation": "removes",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "diffpure",
+      "target": "pixel",
+      "relation": "removes",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "diffpure",
+      "target": "treering",
+      "relation": "targets",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "ctrlregen",
+      "target": "trustmark",
+      "relation": "per_frame_removes",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "diffpure",
+      "target": "trustmark",
+      "relation": "per_frame_removes",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "ffmpeg",
+      "target": "trustmark",
+      "relation": "demux_remux",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "audio_wm",
+      "target": "f_av",
+      "relation": "found_in",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "pixel",
+      "target": "twolayer",
+      "relation": "layer_2_of",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md"
+    },
+    {
+      "source": "markdiffusion",
+      "target": "diffpure",
+      "relation": "provides",
+      "source_file": "skills/remove-ai-marks/references/markdiffusion.md"
+    },
+    {
+      "source": "markdiffusion",
+      "target": "treering",
+      "relation": "detects",
+      "source_file": "skills/remove-ai-marks/references/markdiffusion.md"
+    },
+    {
+      "source": "markdiffusion",
+      "target": "same_config",
+      "relation": "limited_by",
+      "source_file": "skills/remove-ai-marks/references/markdiffusion.md"
+    },
+    {
+      "source": "markllm",
+      "target": "same_config",
+      "relation": "limited_by",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md"
+    },
+    {
+      "source": "markllm",
+      "target": "kgw",
+      "relation": "reproduces",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md"
+    },
+    {
+      "source": "markllm",
+      "target": "synthid_text",
+      "relation": "reimplements",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md"
+    },
+    {
+      "source": "revsynthid",
+      "target": "google",
+      "relation": "surrogate_for",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md"
+    },
+    {
+      "source": "claude_det",
+      "target": "anthropic",
+      "relation": "pending_from",
+      "source_file": "skills/remove-ai-marks/SKILL.md"
+    },
+    {
+      "source": "anthropic",
+      "target": "statistical",
+      "relation": "uses",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md"
+    },
+    {
+      "source": "anthropic",
+      "target": "c2pa_hard",
+      "relation": "uses",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md"
+    },
+    {
+      "source": "anthropic",
+      "target": "euai",
+      "relation": "complies_with",
+      "source_file": "skills/remove-ai-marks/references/how-claude-marks.md"
+    },
+    {
+      "source": "google",
+      "target": "synthid_text",
+      "relation": "created",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md"
+    },
+    {
+      "source": "google",
+      "target": "pixel",
+      "relation": "uses",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md"
+    },
+    {
+      "source": "openai",
+      "target": "c2pa_hard",
+      "relation": "uses",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md"
+    },
+    {
+      "source": "openai",
+      "target": "statistical",
+      "relation": "possibly_uses",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md"
+    },
+    {
+      "source": "openllm",
+      "target": "kgw",
+      "relation": "uses",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md"
+    },
+    {
+      "source": "nonorigin",
+      "target": "anthropic",
+      "relation": "avoid_if_origin",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md"
+    },
+    {
+      "source": "nonorigin",
+      "target": "google",
+      "relation": "avoid_if_origin",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md"
+    },
+    {
+      "source": "nonorigin",
+      "target": "openai",
+      "relation": "avoid_if_origin",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md"
+    },
+    {
+      "source": "nonorigin",
+      "target": "openllm",
+      "relation": "prefers",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md"
+    },
+    {
+      "source": "euai",
+      "target": "twolayer",
+      "relation": "frames",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md"
+    },
+    {
+      "source": "soft_binding",
+      "target": "c2pa_hard",
+      "relation": "survives_strip_of",
+      "source_file": "skills/remove-ai-marks/references/mark-classes.md"
+    },
+    {
+      "source": "soft_binding",
+      "target": "twolayer",
+      "relation": "part_of",
+      "source_file": "skills/remove-ai-marks/references/vendor-notes.md"
+    },
+    {
+      "source": "synthid_media",
+      "target": "google",
+      "relation": "from",
+      "source_file": "skills/remove-ai-marks/references/removal-matrix.md"
+    },
+    {
+      "source": "residual",
+      "target": "soft_binding",
+      "relation": "includes",
+      "source_file": "skills/remove-ai-marks/references/ethics.md"
+    },
+    {
+      "source": "residual",
+      "target": "synthid_media",
+      "relation": "includes",
+      "source_file": "skills/remove-ai-marks/references/ethics.md"
+    },
+    {
+      "source": "residual",
+      "target": "backdoor",
+      "relation": "includes",
+      "source_file": "skills/remove-ai-marks/references/ethics.md"
+    }
+  ]
+}
