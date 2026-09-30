@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "donsetch": {
+      "command": "donsetch",
+      "args": ["mcp", "--supervised"]
+    }
+  }
+}
